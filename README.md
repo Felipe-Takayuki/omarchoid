@@ -4,6 +4,16 @@
 
 ---
 
+## Download (APK)
+
+Você pode baixar o APK pronto para instalar diretamente pela página de **Releases** do GitHub:
+
+- **[Baixar OmaLauncher v0.1.0 (APK)](https://github.com/Felipe-Takayuki/oma_launcher/releases/latest/download/OmaLauncher-v0.1.0.apk)** · [Ver todas as releases](https://github.com/Felipe-Takayuki/oma_launcher/releases)
+- **Requisitos**: Android 8.0+ (API 26+)
+- **Observação**: o APK de release (`5.3 MB`, otimizado com R8) está assinado com a chave de desenvolvimento para instalação direta (*sideload*).
+
+---
+
 ## A Ideia
 
 A maioria dos launchers Android ou aposta em grades pesadas de ícones e widgets, ou entrega um visual minimalista genérico sem personalidade. O objetivo do **OmaLauncher** é trazer para o celular a mesma sensação limpa, responsiva e coerente de um ambiente **Omarchy** no desktop:
