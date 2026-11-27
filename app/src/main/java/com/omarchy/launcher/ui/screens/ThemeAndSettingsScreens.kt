@@ -594,7 +594,7 @@ fun SettingsScreen(
                     )
                     ActionSettingRow(
                         title = "Apply Theme to Lock & Recents Now",
-                        subtitle = "Replaces old Niagara wallpaper in Recent Apps & Lock Screen",
+                        subtitle = "Replaces previous launcher wallpaper in Recent Apps & Lock Screen",
                         badge = "APPLY",
                         badgeColor = palette.accent,
                         onClick = { controller.syncSystemWallpaperNow() }

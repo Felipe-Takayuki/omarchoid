@@ -43,11 +43,11 @@ import kotlin.math.exp
 import kotlin.math.roundToInt
 
 /**
- * Niagara-style thumb wave alphabet scrubber with Omarchy HUD preview box.
+ * Thumb-wave alphabet scrubber with Omarchy HUD preview box.
  * Index 0 is '★' (Favorites Home), followed by available app sections (A..Z, #).
  */
 @Composable
-fun NiagaraAlphabetScrubber(
+fun OmarchyAlphabetScrubber(
     sections: List<Char>,
     side: ScrubberSide,
     cornerStyle: CornerStyle,

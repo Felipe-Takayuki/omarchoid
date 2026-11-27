@@ -59,7 +59,7 @@ import com.omarchy.launcher.notifications.InlineNotification
 import com.omarchy.launcher.theme.LocalOmarchyPalette
 import com.omarchy.launcher.ui.LauncherController
 import com.omarchy.launcher.ui.LauncherSurface
-import com.omarchy.launcher.ui.components.NiagaraAlphabetScrubber
+import com.omarchy.launcher.ui.components.OmarchyAlphabetScrubber
 import com.omarchy.launcher.ui.components.OmarchyAppIcon
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -187,7 +187,7 @@ fun HomeScreen(
                 onSettingsClick = { controller.navigateTo(LauncherSurface.SETTINGS) }
             )
 
-            // Main Niagara content area + edge scrubber
+            // Main Home content area + edge scrubber
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -207,9 +207,9 @@ fun HomeScreen(
                         ),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        // Niagara minimal clock & date header
+                        // Minimal clock & date header
                         item(key = "clock_header") {
-                            NiagaraClockHeader(
+                            OmarchyClockHeader(
                                 now = now,
                                 showSeconds = settings.showClockSeconds,
                                 onClockTap = {
@@ -269,7 +269,7 @@ fun HomeScreen(
                                 val notifs = if (settings.showInlineNotifications) {
                                     notificationsByPkg[app.packageName].orEmpty()
                                 } else emptyList()
-                                NiagaraAppRow(
+                                OmarchyAppRow(
                                     app = app,
                                     controller = controller,
                                     settings = settings,
@@ -281,7 +281,7 @@ fun HomeScreen(
                             }
                         }
 
-                        // Unpinned apps that currently have notifications (Niagara Inbox behavior)
+                        // Unpinned apps that currently have active notifications
                         if (unpinnedNotifApps.isNotEmpty()) {
                             item(key = "inbox_header") {
                                 Spacer(Modifier.height(10.dp))
@@ -295,7 +295,7 @@ fun HomeScreen(
                             }
                             items(unpinnedNotifApps, key = { "inbox_${it.key}" }) { app ->
                                 val notifs = notificationsByPkg[app.packageName].orEmpty()
-                                NiagaraAppRow(
+                                OmarchyAppRow(
                                     app = app,
                                     controller = controller,
                                     settings = settings,
@@ -388,7 +388,7 @@ fun HomeScreen(
                                     val notifs = if (settings.showInlineNotifications) {
                                         notificationsByPkg[item.packageName].orEmpty()
                                     } else emptyList()
-                                    NiagaraAppRow(
+                                    OmarchyAppRow(
                                         app = item,
                                         controller = controller,
                                         settings = settings,
@@ -403,9 +403,9 @@ fun HomeScreen(
                     }
                 }
 
-                // Niagara-style edge alphabet scrubber
+                // Edge alphabet scrubber
                 if (sections.isNotEmpty()) {
-                    NiagaraAlphabetScrubber(
+                    OmarchyAlphabetScrubber(
                         sections = sections,
                         side = settings.scrubberSide,
                         cornerStyle = settings.cornerStyle,
@@ -708,7 +708,7 @@ private fun WaybarStatusHeader(
 }
 
 @Composable
-private fun NiagaraClockHeader(
+private fun OmarchyClockHeader(
     now: LocalDateTime,
     showSeconds: Boolean,
     onClockTap: () -> Unit
@@ -747,7 +747,7 @@ private fun NiagaraClockHeader(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun NiagaraAppRow(
+private fun OmarchyAppRow(
     app: AppEntry,
     controller: LauncherController,
     settings: LauncherSettings,
@@ -815,7 +815,7 @@ private fun NiagaraAppRow(
             }
         }
 
-        // Niagara-style inline notification preview
+        // Inline notification preview
         if (notifications.isNotEmpty()) {
             Spacer(modifier = Modifier.height(5.dp))
             notifications.take(2).forEach { notif ->

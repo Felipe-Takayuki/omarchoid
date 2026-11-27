@@ -61,7 +61,7 @@ app/src/main/
     └── ui/
         ├── LauncherViewModel.kt     # LauncherController (estado unificado e WallpaperManager)
         ├── components/
-        │   ├── NiagaraAlphabetScrubber.kt # Scrubber lateral com onda gaussiana e HUD flutuante
+        │   ├── OmarchyAlphabetScrubber.kt # Scrubber lateral com onda gaussiana e HUD flutuante
         │   ├── OmarchyAppIcon.kt          # Renderização TINTED / ORIGINAL / TERMINAL
         │   └── WalkerSearchOverlay.kt     # Overlay de busca rápida e paleta de comandos
         └── screens/
@@ -91,7 +91,7 @@ app/src/main/
      - `:wallpaper` / `:wall` — ativa/desativa o wallpaper na Home
      - `:settings` / `:config` — abre as configurações
 
-4. **Scrubber Alfabético Lateral (`NiagaraAlphabetScrubber.kt`)**
+4. **Scrubber Alfabético Lateral (`OmarchyAlphabetScrubber.kt`)**
    - Rail interativo (`★` + seções disponíveis) usando `detectTapGestures` e `detectVerticalDragGestures`.
    - Calcula deslocamento horizontal e escala via curva gaussiana (`exp(-distNorm * distNorm * 0.9f)`) diretamente em `graphicsLayer` para manter 60+ fps durante o arraste, acompanhado de um HUD flutuante com a letra selecionada e `HapticFeedbackType.TextHandleMove`.
 
