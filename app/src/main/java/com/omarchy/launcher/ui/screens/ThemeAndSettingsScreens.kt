@@ -403,6 +403,8 @@ fun SettingsScreen(
     val settings by controller.settings.collectAsState()
     val hiddenApps by controller.hiddenApps.collectAsState()
     val notifEnabled by controller.notificationAccessEnabled.collectAsState()
+    val notifConnected by controller.notificationServiceConnected.collectAsState()
+    val notificationsByPkg by controller.notificationsByPackage.collectAsState()
     val isDefaultHome by controller.isDefaultHome.collectAsState()
 
     val statusInsets = WindowInsets.statusBars.asPaddingValues()
@@ -482,16 +484,25 @@ fun SettingsScreen(
                         onClick = { controller.openSystemHomeSettings() }
                     )
                     HorizontalDivider(color = palette.muted.copy(alpha = 0.35f))
+                    val activeNotifCount = notificationsByPkg.values.sumOf { it.size }
                     ActionSettingRow(
                         title = "Notification Listener",
-                        subtitle = if (notifEnabled) {
-                            "Inline alerts active on Home"
-                        } else {
-                            "Enable Omarchoid in Notification Access (if blocked: App Info → ⋮ → Allow restricted settings)"
+                        subtitle = when {
+                            !notifEnabled -> "Enable Omarchoid in Notification Access (if blocked: App Info → ⋮ → Allow restricted settings)"
+                            !notifConnected -> "Permission granted, listener not bound — tap to rebind or toggle access"
+                            else -> "Inline alerts connected ($activeNotifCount active)"
                         },
-                        badge = if (notifEnabled) "GRANTED" else "ENABLE",
-                        badgeColor = if (notifEnabled) palette.green else palette.yellow,
-                        onClick = { controller.openNotificationAccessSettings() }
+                        badge = when {
+                            !notifEnabled -> "ENABLE"
+                            !notifConnected -> "REBIND"
+                            else -> "ACTIVE"
+                        },
+                        badgeColor = when {
+                            !notifEnabled -> palette.yellow
+                            !notifConnected -> palette.orange
+                            else -> palette.green
+                        },
+                        onClick = { controller.rebindOrOpenNotificationSettings() }
                     )
                     if (!notifEnabled) {
                         HorizontalDivider(color = palette.muted.copy(alpha = 0.35f))
@@ -501,6 +512,16 @@ fun SettingsScreen(
                             badge = "INFO",
                             badgeColor = palette.orange,
                             onClick = { controller.openSelfAppInfo() }
+                        )
+                    }
+                    if (controller.hasAutostartSettings()) {
+                        HorizontalDivider(color = palette.muted.copy(alpha = 0.35f))
+                        ActionSettingRow(
+                            title = "Background Autostart (HyperOS)",
+                            subtitle = "Enable to keep notifications bound after reboot or updates",
+                            badge = "AUTO",
+                            badgeColor = palette.cyan,
+                            onClick = { controller.openAutostartSettings() }
                         )
                     }
                     HorizontalDivider(color = palette.muted.copy(alpha = 0.35f))

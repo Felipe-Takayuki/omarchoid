@@ -84,6 +84,7 @@ fun HomeScreen(
     val wallpaper by controller.activeWallpaper.collectAsState()
     val batteryPercent by controller.batteryPercent.collectAsState()
     val notifAccessEnabled by controller.notificationAccessEnabled.collectAsState()
+    val notifServiceConnected by controller.notificationServiceConnected.collectAsState()
 
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(settings.showClockSeconds) {
@@ -225,9 +226,14 @@ fun HomeScreen(
                             Spacer(modifier = Modifier.height(18.dp))
                         }
 
-                        // Subtle inline notification permission prompt if not enabled
-                        if (settings.showInlineNotifications && !notifAccessEnabled) {
+                        // Subtle inline notification permission / binding prompt if not active
+                        if (settings.showInlineNotifications && (!notifAccessEnabled || !notifServiceConnected)) {
                             item(key = "notif_prompt") {
+                                val promptText = if (!notifAccessEnabled) {
+                                    "Enable notification access for inline alerts"
+                                } else {
+                                    "Notification service disconnected — tap to rebind"
+                                }
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -235,7 +241,7 @@ fun HomeScreen(
                                         .clip(cornerShape)
                                         .background(palette.background.copy(alpha = 0.85f))
                                         .border(1.dp, palette.yellow.copy(alpha = 0.7f), cornerShape)
-                                        .clickable { controller.openNotificationAccessSettings() }
+                                        .clickable { controller.rebindOrOpenNotificationSettings() }
                                         .padding(horizontal = 10.dp, vertical = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -247,7 +253,7 @@ fun HomeScreen(
                                     )
                                     Spacer(Modifier.width(8.dp))
                                     Text(
-                                        text = "Enable notification access for inline alerts",
+                                        text = promptText,
                                         color = palette.lightForeground,
                                         fontSize = 11.sp
                                     )

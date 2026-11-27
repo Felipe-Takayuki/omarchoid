@@ -87,6 +87,7 @@ class LauncherController(
     val settings: StateFlow<LauncherSettings> = preferences.settings
     val allApps: StateFlow<List<AppEntry>> = appRepository.apps
     val notificationsByPackage: StateFlow<Map<String, List<InlineNotification>>> = NotificationStore.byPackage
+    val notificationServiceConnected: StateFlow<Boolean> = NotificationStore.isConnected
 
     val allThemes: StateFlow<List<OmarchyPalette>> = combine(_bundledThemes, settings) { bundled, s ->
         val custom = OmarchyThemeLoader.loadCustomThemes(s.customThemesJson)
@@ -119,6 +120,7 @@ class LauncherController(
 
     init {
         appRepository.registerPackageReceiver()
+        NotificationStore.ensureBound(context)
         scope.launch(Dispatchers.IO) {
             _bundledThemes.value = OmarchyThemeLoader.loadBundledThemes(context)
         }
@@ -153,9 +155,25 @@ class LauncherController(
 
     fun refreshSystemStatus() {
         _batteryPercent.value = readBatteryPercent()
-        _notificationAccessEnabled.value = NotificationStore.isAccessEnabled(context)
+        val accessEnabled = NotificationStore.isAccessEnabled(context)
+        _notificationAccessEnabled.value = accessEnabled
         _isDefaultHome.value = checkIsDefaultHome()
-        NotificationStore.refreshFromService()
+        if (accessEnabled) {
+            NotificationStore.ensureBound(context)
+            NotificationStore.refreshFromService()
+        }
+    }
+
+    fun rebindOrOpenNotificationSettings() {
+        if (NotificationStore.isAccessEnabled(context)) {
+            NotificationStore.ensureBound(context)
+            NotificationStore.refreshFromService()
+            if (!NotificationStore.isConnected.value) {
+                NotificationStore.openAccessSettings(context)
+            }
+        } else {
+            NotificationStore.openAccessSettings(context)
+        }
     }
 
     fun onHomePressed() {
@@ -315,6 +333,21 @@ class LauncherController(
 
     fun openSelfAppInfo() {
         appRepository.openAppInfo(context.packageName)
+    }
+
+    fun hasAutostartSettings(): Boolean {
+        val intent = Intent("miui.intent.action.OP_AUTO_START")
+        return intent.resolveActivity(context.packageManager) != null
+    }
+
+    fun openAutostartSettings() {
+        val autostart = Intent("miui.intent.action.OP_AUTO_START")
+        if (runCatching { launchActivityIntent(autostart) }.isSuccess) return
+        val editor = Intent("miui.intent.action.APP_PERM_EDITOR").apply {
+            putExtra("extra_pkgname", context.packageName)
+        }
+        if (runCatching { launchActivityIntent(editor) }.isSuccess) return
+        openSelfAppInfo()
     }
 
     fun openSystemHomeSettings() {
