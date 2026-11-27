@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OmaLauncher"
+rootProject.name = "Omarchoid"
 include(":app")

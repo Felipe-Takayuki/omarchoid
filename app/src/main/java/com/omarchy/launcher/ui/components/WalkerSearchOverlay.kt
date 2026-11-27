@@ -423,7 +423,7 @@ private fun WalkerCommandRow(
             WalkerCommand.OpenSettings -> {
                 Text(text = "[CONF]", color = palette.blue, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.width(10.dp))
-                Text(text = "Open OmaLauncher Settings", color = palette.brightForeground, fontSize = 13.sp)
+                Text(text = "Open Omarchoid Settings", color = palette.brightForeground, fontSize = 13.sp)
             }
             WalkerCommand.OpenThemePicker -> {
                 Text(text = "[THEM]", color = palette.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)

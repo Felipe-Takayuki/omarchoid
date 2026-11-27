@@ -293,7 +293,7 @@ private val OmarchyTypography = Typography(
 )
 
 @Composable
-fun OmaLauncherTheme(
+fun OmarchoidTheme(
     palette: OmarchyPalette,
     content: @Composable () -> Unit
 ) {

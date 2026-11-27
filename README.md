@@ -1,6 +1,6 @@
-# OmaLauncher
+# Omarchoid
 
-**OmaLauncher** é um launcher Android minimalista de lista vertical focado em uso com uma mão (inspirado na ergonomia de launchers minimalistas como o Niagara Launcher), combinado com a identidade visual, as paletas de cores e o fluxo rápido estilo terminal/Waybar/Walker do **Omarchy**.
+**Omarchoid** é um launcher Android minimalista de lista vertical focado em uso com uma mão (inspirado na ergonomia de launchers minimalistas como o Niagara Launcher), combinado com a identidade visual, as paletas de cores e o fluxo rápido estilo terminal/Waybar/Walker do **Omarchy**.
 
 ---
 
@@ -8,7 +8,7 @@
 
 Você pode baixar o APK pronto para instalar diretamente pela página de **Releases** do GitHub:
 
-- **[Baixar OmaLauncher v0.1.0 (APK)](https://github.com/Felipe-Takayuki/oma_launcher/releases/latest/download/OmaLauncher-v0.1.0.apk)** · [Ver todas as releases](https://github.com/Felipe-Takayuki/oma_launcher/releases)
+- **[Baixar Omarchoid v0.1.0 (APK)](https://github.com/Felipe-Takayuki/omarchoid/releases/latest/download/Omarchoid-v0.1.0.apk)** · [Ver todas as releases](https://github.com/Felipe-Takayuki/omarchoid/releases)
 - **Requisitos**: Android 8.0+ (API 26+)
 - **Observação**: o APK de release (`5.3 MB`, otimizado com R8) está assinado com a chave de desenvolvimento para instalação direta (*sideload*).
 
@@ -16,7 +16,7 @@ Você pode baixar o APK pronto para instalar diretamente pela página de **Relea
 
 ## A Ideia
 
-A maioria dos launchers Android ou aposta em grades pesadas de ícones e widgets, ou entrega um visual minimalista genérico sem personalidade. O objetivo do **OmaLauncher** é trazer para o celular a mesma sensação limpa, responsiva e coerente de um ambiente **Omarchy** no desktop:
+A maioria dos launchers Android ou aposta em grades pesadas de ícones e widgets, ou entrega um visual minimalista genérico sem personalidade. O objetivo do **Omarchoid** é trazer para o celular a mesma sensação limpa, responsiva e coerente de um ambiente **Omarchy** no desktop:
 
 - **Foco e velocidade com uma mão**: tela inicial enxuta com relógio/status estilo Waybar no topo, lista vertical de aplicativos favoritos e barra alfabética lateral (*scrubber* `★`, `A–Z`, `#`) com animação em onda e feedback tátil para alcançar qualquer app com o polegar.
 - **Identidade visual Omarchy nativa**: tipografia monoespaçada (**JetBrains Mono**), bordas finas, cantos configuráveis (`Sharp 0dp`, `Crisp 4dp`, `Soft 10dp`) e **29 temas pré-empacotados** com paletas e wallpapers convertidos em `.webp`, além de importação direta de arquivos `colors.toml` do Omarchy.
@@ -131,7 +131,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 ## Aviso / Disclaimer
 
-Este é um projeto pessoal e independente, escrito do zero em Kotlin e Jetpack Compose. **OmaLauncher** não é afiliado, associado, mantido ou endossado pelo **Niagara Launcher** nem pelo projeto **Omarchy**. Referências de ergonomia e compatibilidade de paletas (`colors.toml`) existem apenas para descrever a inspiração visual/funcional e a interoperabilidade de temas.
+Este é um projeto pessoal e independente, escrito do zero em Kotlin e Jetpack Compose. **Omarchoid** não é afiliado, associado, mantido ou endossado pelo **Niagara Launcher** nem pelo projeto **Omarchy**. Referências de ergonomia e compatibilidade de paletas (`colors.toml`) existem apenas para descrever a inspiração visual/funcional e a interoperabilidade de temas.
 
 ---
 

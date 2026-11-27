@@ -468,7 +468,7 @@ fun SettingsScreen(
                 ) {
                     ActionSettingRow(
                         title = "Default Home Launcher",
-                        subtitle = if (isDefaultHome) "Active default launcher" else "Tap to set OmaLauncher as Home",
+                        subtitle = if (isDefaultHome) "Active default launcher" else "Tap to set Omarchoid as Home",
                         badge = if (isDefaultHome) "ACTIVE" else "SET",
                         badgeColor = if (isDefaultHome) palette.green else palette.accent,
                         onClick = { controller.openDefaultHomePicker() }
@@ -487,7 +487,7 @@ fun SettingsScreen(
                         subtitle = if (notifEnabled) {
                             "Inline alerts active on Home"
                         } else {
-                            "Enable OmaLauncher in Notification Access (if blocked: App Info → ⋮ → Allow restricted settings)"
+                            "Enable Omarchoid in Notification Access (if blocked: App Info → ⋮ → Allow restricted settings)"
                         },
                         badge = if (notifEnabled) "GRANTED" else "ENABLE",
                         badgeColor = if (notifEnabled) palette.green else palette.yellow,

@@ -19,7 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.omarchy.launcher.theme.OmaLauncherTheme
+import com.omarchy.launcher.theme.OmarchoidTheme
 import com.omarchy.launcher.ui.LauncherController
 import com.omarchy.launcher.ui.LauncherSurface
 import com.omarchy.launcher.ui.components.WalkerSearchOverlay
@@ -96,7 +96,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            OmaLauncherTheme(palette = palette) {
+            OmarchoidTheme(palette = palette) {
                 when (surface) {
                     LauncherSurface.HOME, LauncherSurface.ALL_APPS -> {
                         HomeScreen(controller = controller, surface = surface)
